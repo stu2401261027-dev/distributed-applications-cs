@@ -1,0 +1,61 @@
+@model Hive
+@using Microsoft.AspNetCore.Mvc.Rendering
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-2"></div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Code" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Code" class="form-control" maxlength="20" placeholder="напр. K-037" />
+        <span asp-validation-for="Code" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ApiaryId" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="ApiaryId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Apiaries" class="form-select"></select>
+        <span asp-validation-for="ApiaryId" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="HiveType" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="HiveType" asp-items="Html.GetEnumSelectList<HiveType>()" class="form-select"></select>
+        <span asp-validation-for="HiveType" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="QueenBreed" class="form-label"></label>
+        <input asp-for="QueenBreed" class="form-control" maxlength="50" />
+        <span asp-validation-for="QueenBreed" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="QueenYear" class="form-label"></label>
+        <input asp-for="QueenYear" class="form-control" type="number" min="2000" max="2100" />
+        <span asp-validation-for="QueenYear" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="FramesCount" class="form-label"></label>
+        <input asp-for="FramesCount" class="form-control" type="number" min="1" max="40" />
+        <span asp-validation-for="FramesCount" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="InstalledOn" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="InstalledOn" class="form-control" type="date" />
+        <span asp-validation-for="InstalledOn" class="field-validation-error"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <label for="photo" class="form-label">Снимка на кошера (JPG, PNG, WEBP, GIF, до 2 MB)</label>
+        <input type="file" id="photo" name="photo" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" />
+        <span class="field-validation-error">@Html.ValidationMessage("photo")</span>
+        @if (Model.PhotoPath != null)
+        {
+            <div class="form-check mt-2">
+                <input type="checkbox" id="removePhoto" name="removePhoto" value="true" class="form-check-input" />
+                <label for="removePhoto" class="form-check-label">Премахни текущата снимка</label>
+            </div>
+        }
+    </div>
+    <div class="col-md-4">
+        <img id="photo-preview" src="@Model.PhotoPath" alt="Снимка" class="hive-photo @(Model.PhotoPath == null ? "d-none" : "")" />
+    </div>
+</div>

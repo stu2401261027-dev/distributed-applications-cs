@@ -1,0 +1,56 @@
+@model ListViewModel<HoneyHarvest>
+@{
+    ViewData["Title"] = "Добиви на мед";
+    ViewData["SearchPlaceholder"] = "Код на кошер или бележка";
+    ViewData["FilterLabel"] = "Вид мед";
+    ViewData["RefLabel"] = "Пчелин";
+}
+
+<div class="page-header">
+    <h1>Добиви на мед</h1>
+    <div class="d-flex gap-2">
+        @if (Model.CanQuery)
+        {
+            <a class="btn btn-outline-secondary" href="@Url.Action("ExportCsv", Model.Query.ToRouteValues())">⬇ Експорт CSV</a>
+        }
+        @if (Model.CanEdit) { <a asp-action="Create" class="btn btn-honey">+ Нов добив</a> }
+    </div>
+</div>
+
+<partial name="_ListToolbar" model="Model" />
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>@Html.SortHeader(Model, "Дата", "date")</th>
+                <th>@Html.SortHeader(Model, "Кошер", "hive")</th>
+                <th>@Html.SortHeader(Model, "Вид мед", "type")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Кг", "quantity")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Влажност %", "moisture")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Цена/кг", "price")</th>
+                <th class="text-end">Стойност</th>
+                <th>@Html.SortHeader(Model, "Продаден", "sold")</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model.Items)
+            {
+                <tr>
+                    <td>@x.HarvestDate.ToString("dd.MM.yyyy")</td>
+                    <td class="fw-semibold">@x.Hive?.Code <span class="small text-muted fw-normal">@x.Hive?.Apiary?.Name</span></td>
+                    <td>@x.HoneyType.DisplayName()</td>
+                    <td class="text-end">@x.QuantityKg.ToString("0.0")</td>
+                    <td class="text-end">@x.MoisturePercent.ToString("0.0")</td>
+                    <td class="text-end">@x.PricePerKg.ToString("0.00")</td>
+                    <td class="text-end">@x.TotalValue.ToString("0.00")</td>
+                    <td>@x.IsSold.YesNo()</td>
+                    <td class="text-end"><partial name="_RowActions" model="(x.Id, Model.CanEdit)" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pager" model="Model" />

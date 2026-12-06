@@ -1,0 +1,41 @@
+@model Apiary
+@{
+    ViewData["Title"] = Model.Name;
+    var canEdit = User.IsInRole(Roles.Admin);
+}
+<div class="page-header">
+    <h1>@Model.Name</h1>
+    <div class="d-flex gap-2">
+        @if (canEdit)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редакция</a>
+            <a asp-controller="Hives" asp-action="Create" asp-route-apiaryId="@Model.Id" class="btn btn-honey">+ Кошер</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">Към списъка</a>
+    </div>
+</div>
+<div class="card shadow-sm mb-3"><div class="card-body"><partial name="_Info" model="Model" /></div></div>
+
+<h2 class="h5">Кошери (@Model.Hives.Count)</h2>
+@if (Model.Hives.Any())
+{
+    <table class="table table-sm bg-white shadow-sm">
+        <thead><tr><th>Код</th><th>Тип</th><th>Майка</th><th>Рамки</th><th>Активен</th></tr></thead>
+        <tbody>
+        @foreach (var h in Model.Hives.OrderBy(h => h.Code))
+        {
+            <tr>
+                <td><a asp-controller="Hives" asp-action="Details" asp-route-id="@h.Id">@h.Code</a></td>
+                <td>@h.HiveType.DisplayName()</td>
+                <td>@(h.QueenBreed ?? "—") (@h.QueenYear)</td>
+                <td>@h.FramesCount</td>
+                <td>@h.IsActive.YesNo()</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">Няма кошери в този пчелин.</p>
+}

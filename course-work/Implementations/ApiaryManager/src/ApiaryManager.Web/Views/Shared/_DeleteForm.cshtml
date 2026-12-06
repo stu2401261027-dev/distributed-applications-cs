@@ -1,0 +1,5 @@
+@model int
+<form asp-action="Delete" asp-route-id="@Model" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+</form>

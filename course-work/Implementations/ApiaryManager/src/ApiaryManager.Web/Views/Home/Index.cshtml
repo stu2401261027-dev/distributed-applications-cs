@@ -1,0 +1,99 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Табло";
+    var maxKg = Model.KgByHoneyType.Count > 0 ? Model.KgByHoneyType.Max(x => x.Kg) : 1;
+}
+
+<div class="page-header">
+    <h1>Табло</h1>
+    <span class="text-muted">Обобщение на пчелните стопанства</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Apiaries" asp-action="Index" class="text-decoration-none text-reset">
+            <div class="card stat-card shadow-sm h-100"><div class="card-body">
+                <div class="text-muted small">Пчелини</div>
+                <div class="value">@Model.ApiariesCount</div>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Hives" asp-action="Index" class="text-decoration-none text-reset">
+            <div class="card stat-card shadow-sm h-100"><div class="card-body">
+                <div class="text-muted small">Активни кошери</div>
+                <div class="value">@Model.ActiveHivesCount</div>
+                <div class="small text-muted">+ @Model.InactiveHivesCount неактивни</div>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Inspections" asp-action="Index" class="text-decoration-none text-reset">
+            <div class="card stat-card shadow-sm h-100"><div class="card-body">
+                <div class="text-muted small">Прегледи (30 дни)</div>
+                <div class="value">@Model.InspectionsLast30Days</div>
+                <div class="small @(Model.DiseaseAlertsLast30Days > 0 ? "text-danger" : "text-muted")">@Model.DiseaseAlertsLast30Days със заболяване</div>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Harvests" asp-action="Index" class="text-decoration-none text-reset">
+            <div class="card stat-card shadow-sm h-100"><div class="card-body">
+                <div class="text-muted small">Мед тази година</div>
+                <div class="value">@Model.HoneyKgThisYear.ToString("0.#") кг</div>
+                <div class="small text-muted">общо @Model.HoneyKgTotal.ToString("0.#") кг · продаден за @Model.SoldValueTotal.ToString("0.00") лв.</div>
+            </div></div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Добит мед по вид (кг)</div>
+            <div class="card-body">
+                @foreach (var (type, kg) in Model.KgByHoneyType)
+                {
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width: 7.5rem" class="small">@type</div>
+                        <div class="flex-grow-1"><div class="bar" style="width: @((kg / maxKg * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div></div>
+                        <div style="width: 4.5rem" class="small text-end">@kg.ToString("0.#")</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Последни прегледи</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var i in Model.RecentInspections)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>
+                            <a asp-controller="Inspections" asp-action="Details" asp-route-id="@i.Id">@i.InspectionDate.ToString("dd.MM.yyyy")</a>
+                            · кошер <strong>@i.Hive?.Code</strong> · @i.Inspector
+                        </span>
+                        @if (!string.IsNullOrEmpty(i.DiseaseDetected))
+                        {
+                            <span class="badge bg-danger">@i.DiseaseDetected</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">здраво</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4 border-0 bg-transparent">
+    <div class="small text-muted">
+        <strong>Нива на достъп:</strong>
+        гост – само разглеждане (първа страница) ·
+        потребител – + търсене, сортиране и странициране ·
+        администратор – + създаване, редакция, изтриване и управление на правата.
+    </div>
+</div>

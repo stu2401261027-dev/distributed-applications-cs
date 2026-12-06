@@ -1,0 +1,51 @@
+@model ListViewModel<Inspection>
+@{
+    ViewData["Title"] = "Прегледи";
+    ViewData["SearchPlaceholder"] = "Пчелар, код на кошер или заболяване";
+    ViewData["FilterLabel"] = "Състояние";
+    ViewData["RefLabel"] = "Кошер";
+}
+
+<div class="page-header">
+    <h1>Прегледи на кошери</h1>
+    @if (Model.CanEdit) { <a asp-action="Create" class="btn btn-honey">+ Нов преглед</a> }
+</div>
+
+<partial name="_ListToolbar" model="Model" />
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>@Html.SortHeader(Model, "Дата", "date")</th>
+                <th>@Html.SortHeader(Model, "Кошер", "hive")</th>
+                <th>@Html.SortHeader(Model, "Пчелар", "inspector")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Сила", "strength")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Темп. °C", "temperature")</th>
+                <th>@Html.SortHeader(Model, "Майка", "queen")</th>
+                <th>@Html.SortHeader(Model, "Заболяване", "disease")</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model.Items)
+            {
+                <tr>
+                    <td>@i.InspectionDate.ToString("dd.MM.yyyy")</td>
+                    <td class="fw-semibold">@i.Hive?.Code <span class="small text-muted fw-normal">@i.Hive?.Apiary?.Name</span></td>
+                    <td>@i.Inspector</td>
+                    <td class="text-end">@i.ColonyStrength/10</td>
+                    <td class="text-end">@i.TemperatureC.ToString("0.0")</td>
+                    <td>@(i.QueenSeen ? "видяна" : "—")</td>
+                    <td>
+                        @if (string.IsNullOrEmpty(i.DiseaseDetected)) { <span class="badge bg-success">няма</span> }
+                        else { <span class="badge bg-danger">@i.DiseaseDetected</span> }
+                    </td>
+                    <td class="text-end"><partial name="_RowActions" model="(i.Id, Model.CanEdit)" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pager" model="Model" />

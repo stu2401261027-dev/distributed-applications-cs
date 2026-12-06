@@ -1,0 +1,13 @@
+@model Apiary
+@{ ViewData["Title"] = "Изтриване на пчелин"; }
+<div class="page-header"><h1>Изтриване на пчелин</h1></div>
+@if (Model.Hives.Any())
+{
+    <div class="alert alert-danger">Пчелинът има @Model.Hives.Count кошера. Първо ги преместете или изтрийте.</div>
+}
+else
+{
+    <div class="alert alert-warning">Сигурни ли сте, че искате да изтриете този пчелин?</div>
+}
+<div class="card shadow-sm mb-3"><div class="card-body"><partial name="_Info" model="Model" /></div></div>
+<partial name="_DeleteForm" model="Model.Id" />

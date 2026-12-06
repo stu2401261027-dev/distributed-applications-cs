@@ -1,0 +1,14 @@
+@model Apiary
+@{ ViewData["Title"] = "Редакция на пчелин"; }
+<div class="page-header"><h1>Редакция: @Model.Name</h1></div>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Form" model="Model" />
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-honey">Запази</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+        </div>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,54 @@
+@model ListViewModel<UserRowViewModel>
+@{
+    ViewData["Title"] = "Потребители и права";
+    ViewData["SearchPlaceholder"] = "Име или имейл";
+    ViewData["FilterLabel"] = "Роля";
+}
+
+<div class="page-header">
+    <h1>Потребители и права</h1>
+    <span class="text-muted small">Достъпно само за администратори</span>
+</div>
+
+<partial name="_ListToolbar" model="Model" />
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>@Html.SortHeader(Model, "Име", "name")</th>
+                <th>@Html.SortHeader(Model, "Имейл", "email")</th>
+                <th>@Html.SortHeader(Model, "Регистриран", "registered")</th>
+                <th>@Html.SortHeader(Model, "Ниво на достъп", "role")</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Items)
+            {
+                <tr>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.RegisteredOn.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <span class="badge @(u.Role == Roles.Admin ? "bg-danger" : "bg-secondary")">@Roles.DisplayName(u.Role)</span>
+                    </td>
+                    <td>@(u.IsLockedOut ? "🔒 блокиран" : "активен")</td>
+                    <td class="text-end">
+                        <div class="btn-group btn-group-sm">
+                            <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-outline-primary">Права</a>
+                            <a asp-action="Delete" asp-route-id="@u.Id" class="btn btn-outline-danger">Изтрий</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pager" model="Model" />
+
+<div class="small text-muted mt-3">
+    Ниво 0 (гост) е всеки нерегистриран посетител. Новите регистрации получават ниво 1. Тук администраторът може да повиши/понижи ниво, да блокира или изтрие акаунт.
+</div>

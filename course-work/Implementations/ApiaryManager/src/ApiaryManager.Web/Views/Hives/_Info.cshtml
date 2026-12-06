@@ -1,0 +1,18 @@
+@model Hive
+<div class="row">
+    <div class="col-md-8">
+        <dl class="row details mb-0">
+            <dt class="col-sm-4">Код</dt><dd class="col-sm-8">@Model.Code</dd>
+            <dt class="col-sm-4">Пчелин</dt><dd class="col-sm-8"><a asp-controller="Apiaries" asp-action="Details" asp-route-id="@Model.ApiaryId">@Model.Apiary?.Name</a></dd>
+            <dt class="col-sm-4">Тип</dt><dd class="col-sm-8">@Model.HiveType.DisplayName()</dd>
+            <dt class="col-sm-4">Майка</dt><dd class="col-sm-8">@(Model.QueenBreed ?? "—"), @Model.QueenYear г.</dd>
+            <dt class="col-sm-4">Брой рамки</dt><dd class="col-sm-8">@Model.FramesCount</dd>
+            <dt class="col-sm-4">Поставен на</dt><dd class="col-sm-8">@Model.InstalledOn.ToString("dd.MM.yyyy")</dd>
+            <dt class="col-sm-4">Активен</dt><dd class="col-sm-8">@Model.IsActive.YesNo()</dd>
+        </dl>
+    </div>
+    <div class="col-md-4 text-center">
+        @if (Model.PhotoPath != null) { <img src="@Model.PhotoPath" alt="Снимка на кошер @Model.Code" class="hive-photo" /> }
+        else { <div class="display-1">🐝</div><div class="small text-muted">Няма снимка</div> }
+    </div>
+</div>

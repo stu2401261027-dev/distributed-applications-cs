@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Пчелни стопанства</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@{
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    string Active(string c) => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var isAdmin = User.IsInRole(Roles.Admin);
+    var level = isAdmin ? "Администратор" : User.Identity?.IsAuthenticated == true ? "Потребител" : "Гост";
+}
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-honey mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">🐝 Пчелни стопанства</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Табло</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("Apiaries")" asp-controller="Apiaries" asp-action="Index">Пчелини</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("Hives")" asp-controller="Hives" asp-action="Index">Кошери</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("Inspections")" asp-controller="Inspections" asp-action="Index">Прегледи</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("Harvests")" asp-controller="Harvests" asp-action="Index">Добиви на мед</a></li>
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item"><a class="nav-link @Active("Users")" asp-controller="Users" asp-action="Index">Потребители и права</a></li>
+                    }
+                </ul>
+                <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><span class="badge rounded-pill bg-light text-dark" title="Ниво на достъп">@level</span></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><span class="nav-link text-white-50">@User.Identity.Name</span></li>
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-light">Изход</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Вход</a></li>
+                        <li class="nav-item"><a class="btn btn-sm btn-light" asp-controller="Account" asp-action="Register">Регистрация</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container pb-5" role="main">
+    <partial name="_Alerts" />
+    @RenderBody()
+</main>
+
+<footer class="border-top py-3 text-muted small">
+    <div class="container">Система за управление на пчелни стопанства · Курсова работа · @DateTime.Today.Year</div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,47 @@
+@model Hive
+@{
+    ViewData["Title"] = "Кошер " + Model.Code;
+    var canEdit = User.IsInRole(Roles.Admin);
+}
+<div class="page-header">
+    <h1>Кошер @Model.Code</h1>
+    <div class="d-flex flex-wrap gap-2">
+        @if (canEdit)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редакция</a>
+            <a asp-controller="Inspections" asp-action="Create" asp-route-hiveId="@Model.Id" class="btn btn-honey">+ Преглед</a>
+            <a asp-controller="Harvests" asp-action="Create" asp-route-hiveId="@Model.Id" class="btn btn-honey">+ Добив</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">Към списъка</a>
+    </div>
+</div>
+<div class="card shadow-sm mb-3"><div class="card-body"><partial name="_Info" model="Model" /></div></div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <h2 class="h5">Последни прегледи</h2>
+        <ul class="list-group shadow-sm">
+            @foreach (var i in Model.Inspections)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <a asp-controller="Inspections" asp-action="Details" asp-route-id="@i.Id">@i.InspectionDate.ToString("dd.MM.yyyy")</a>
+                    <span>сила @i.ColonyStrength/10 · @(i.DiseaseDetected ?? "здраво")</span>
+                </li>
+            }
+            @if (!Model.Inspections.Any()) { <li class="list-group-item text-muted">Няма прегледи.</li> }
+        </ul>
+    </div>
+    <div class="col-lg-6">
+        <h2 class="h5">Последни добиви</h2>
+        <ul class="list-group shadow-sm">
+            @foreach (var x in Model.Harvests)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <a asp-controller="Harvests" asp-action="Details" asp-route-id="@x.Id">@x.HarvestDate.ToString("dd.MM.yyyy")</a>
+                    <span>@x.HoneyType.DisplayName() · @x.QuantityKg.ToString("0.#") кг</span>
+                </li>
+            }
+            @if (!Model.Harvests.Any()) { <li class="list-group-item text-muted">Няма добиви.</li> }
+        </ul>
+    </div>
+</div>

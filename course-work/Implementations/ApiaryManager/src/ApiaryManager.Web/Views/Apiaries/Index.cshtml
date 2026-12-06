@@ -1,0 +1,45 @@
+@model ListViewModel<Apiary>
+@{
+    ViewData["Title"] = "Пчелини";
+    ViewData["SearchPlaceholder"] = "Име или местоположение";
+    ViewData["FilterLabel"] = "Вид стопанство";
+}
+
+<div class="page-header">
+    <h1>Пчелини</h1>
+    @if (Model.CanEdit) { <a asp-action="Create" class="btn btn-honey">+ Нов пчелин</a> }
+</div>
+
+<partial name="_ListToolbar" model="Model" />
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>@Html.SortHeader(Model, "Име", "name")</th>
+                <th>@Html.SortHeader(Model, "Местоположение", "location")</th>
+                <th>@Html.SortHeader(Model, "Създаден", "established")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Площ (кв. м)", "area")</th>
+                <th>@Html.SortHeader(Model, "Биологичен", "organic")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Кошери", "hives")</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model.Items)
+            {
+                <tr>
+                    <td class="fw-semibold">@a.Name</td>
+                    <td>@a.Location</td>
+                    <td>@a.EstablishedOn.ToString("dd.MM.yyyy")</td>
+                    <td class="text-end">@a.AreaSqMeters.ToString("0.##")</td>
+                    <td>@(a.IsOrganic ? "🌿 да" : "не")</td>
+                    <td class="text-end">@a.Hives.Count</td>
+                    <td class="text-end"><partial name="_RowActions" model="(a.Id, Model.CanEdit)" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pager" model="Model" />

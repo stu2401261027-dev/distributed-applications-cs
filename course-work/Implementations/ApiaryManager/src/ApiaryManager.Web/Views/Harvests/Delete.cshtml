@@ -1,0 +1,6 @@
+@model HoneyHarvest
+@{ ViewData["Title"] = "Изтриване на добива"; }
+<div class="page-header"><h1>Изтриване на добива</h1></div>
+<div class="alert alert-warning">Сигурни ли сте, че искате да изтриете този запис?</div>
+<div class="card shadow-sm mb-3"><div class="card-body"><partial name="_Info" model="Model" /></div></div>
+<partial name="_DeleteForm" model="Model.Id" />

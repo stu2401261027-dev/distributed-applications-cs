@@ -1,0 +1,46 @@
+@model HoneyHarvest
+@using Microsoft.AspNetCore.Mvc.Rendering
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-2"></div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="HiveId" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="HiveId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Hives" class="form-select"></select>
+        <span asp-validation-for="HiveId" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="HarvestDate" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="HarvestDate" class="form-control" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="HarvestDate" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="HoneyType" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="HoneyType" asp-items="Html.GetEnumSelectList<HoneyType>()" class="form-select"></select>
+        <span asp-validation-for="HoneyType" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="QuantityKg" class="form-label"></label>
+        <input asp-for="QuantityKg" class="form-control" type="number" step="0.1" min="0.1" max="500" />
+        <span asp-validation-for="QuantityKg" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="MoisturePercent" class="form-label"></label>
+        <input asp-for="MoisturePercent" class="form-control" type="number" step="0.1" min="10" max="30" />
+        <span asp-validation-for="MoisturePercent" class="field-validation-error"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="PricePerKg" class="form-label"></label>
+        <input asp-for="PricePerKg" class="form-control" type="number" step="0.01" min="0" max="1000" />
+        <span asp-validation-for="PricePerKg" class="field-validation-error"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="IsSold" class="form-check-input" />
+            <label asp-for="IsSold" class="form-check-label"></label>
+        </div>
+    </div>
+    <div class="col-12">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="2" maxlength="300"></textarea>
+        <span asp-validation-for="Notes" class="field-validation-error"></span>
+    </div>
+</div>

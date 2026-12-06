@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.db
+*.db-shm
+*.db-wal
+src/ApiaryManager.Web/wwwroot/uploads/hives/*
+!src/ApiaryManager.Web/wwwroot/uploads/hives/.gitkeep

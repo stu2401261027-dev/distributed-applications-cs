@@ -1,0 +1,14 @@
+@model Apiary
+<dl class="row details">
+    <dt class="col-sm-3">Име</dt><dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Местоположение</dt><dd class="col-sm-9">@Model.Location</dd>
+    <dt class="col-sm-3">Координати</dt>
+    <dd class="col-sm-9">
+        @Model.Latitude.ToString("0.0000"), @Model.Longitude.ToString("0.0000")
+        <a class="ms-2 small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=@Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)&mlon=@Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)#map=13/@Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)/@Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)">карта ↗</a>
+    </dd>
+    <dt class="col-sm-3">Създаден на</dt><dd class="col-sm-9">@Model.EstablishedOn.ToString("dd.MM.yyyy")</dd>
+    <dt class="col-sm-3">Площ</dt><dd class="col-sm-9">@Model.AreaSqMeters.ToString("0.##") кв. м</dd>
+    <dt class="col-sm-3">Биологичен</dt><dd class="col-sm-9">@Model.IsOrganic.YesNo()</dd>
+    <dt class="col-sm-3">Бележки</dt><dd class="col-sm-9">@(Model.Notes ?? "—")</dd>
+</dl>

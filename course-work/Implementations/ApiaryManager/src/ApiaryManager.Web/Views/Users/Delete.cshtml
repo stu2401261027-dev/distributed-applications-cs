@@ -1,0 +1,14 @@
+@model UserRowViewModel
+@{ ViewData["Title"] = "Изтриване на потребител"; }
+
+<div class="page-header"><h1>Изтриване на потребител</h1></div>
+<div class="alert alert-warning">Сигурни ли сте, че искате да изтриете този акаунт? Действието е необратимо.</div>
+<dl class="row details">
+    <dt class="col-sm-3">Име</dt><dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Имейл</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Ниво</dt><dd class="col-sm-9">@Roles.DisplayName(Model.Role)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+</form>

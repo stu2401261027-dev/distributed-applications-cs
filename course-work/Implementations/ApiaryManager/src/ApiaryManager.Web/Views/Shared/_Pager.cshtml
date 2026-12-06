@@ -1,0 +1,45 @@
+@model IListViewModel
+@{
+    var q = Model.Query;
+    var start = Math.Max(1, Model.PageIndex - 2);
+    var end = Math.Min(Model.TotalPages, Model.PageIndex + 2);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+    <div class="text-muted small">
+        @if (Model.TotalCount == 0)
+        {
+            <span>Няма намерени записи.</span>
+        }
+        else
+        {
+            <span>Показани @Model.FirstItemNumber–@Model.LastItemNumber от @Model.TotalCount записа</span>
+        }
+    </div>
+
+    @if (Model.CanQuery && Model.TotalPages > 1)
+    {
+        <nav aria-label="Страници">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(Model.PageIndex == 1 ? "disabled" : "")">
+                    <a class="page-link" href="@Url.Action(null, q.ToRouteValues(page: 1))" aria-label="Първа">«</a>
+                </li>
+                <li class="page-item @(Model.PageIndex == 1 ? "disabled" : "")">
+                    <a class="page-link" href="@Url.Action(null, q.ToRouteValues(page: Model.PageIndex - 1))" aria-label="Предишна">‹</a>
+                </li>
+                @for (var p = start; p <= end; p++)
+                {
+                    <li class="page-item @(p == Model.PageIndex ? "active" : "")">
+                        <a class="page-link" href="@Url.Action(null, q.ToRouteValues(page: p))">@p</a>
+                    </li>
+                }
+                <li class="page-item @(Model.PageIndex == Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="@Url.Action(null, q.ToRouteValues(page: Model.PageIndex + 1))" aria-label="Следваща">›</a>
+                </li>
+                <li class="page-item @(Model.PageIndex == Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="@Url.Action(null, q.ToRouteValues(page: Model.TotalPages))" aria-label="Последна">»</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>

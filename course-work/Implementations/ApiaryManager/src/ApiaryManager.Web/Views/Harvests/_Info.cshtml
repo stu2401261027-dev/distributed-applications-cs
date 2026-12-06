@@ -1,0 +1,12 @@
+@model HoneyHarvest
+<dl class="row details mb-0">
+    <dt class="col-sm-3">Дата</dt><dd class="col-sm-9">@Model.HarvestDate.ToString("dd.MM.yyyy")</dd>
+    <dt class="col-sm-3">Кошер</dt><dd class="col-sm-9"><a asp-controller="Hives" asp-action="Details" asp-route-id="@Model.HiveId">@Model.Hive?.Code</a> @Model.Hive?.Apiary?.Name</dd>
+    <dt class="col-sm-3">Вид мед</dt><dd class="col-sm-9">@Model.HoneyType.DisplayName()</dd>
+    <dt class="col-sm-3">Количество</dt><dd class="col-sm-9">@Model.QuantityKg.ToString("0.0") кг</dd>
+    <dt class="col-sm-3">Влажност</dt><dd class="col-sm-9">@Model.MoisturePercent.ToString("0.0") %</dd>
+    <dt class="col-sm-3">Цена за кг</dt><dd class="col-sm-9">@Model.PricePerKg.ToString("0.00") лв.</dd>
+    <dt class="col-sm-3">Обща стойност</dt><dd class="col-sm-9">@Model.TotalValue.ToString("0.00") лв.</dd>
+    <dt class="col-sm-3">Продаден</dt><dd class="col-sm-9">@Model.IsSold.YesNo()</dd>
+    <dt class="col-sm-3">Бележки</dt><dd class="col-sm-9">@(Model.Notes ?? "—")</dd>
+</dl>

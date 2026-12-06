@@ -1,0 +1,56 @@
+@model IListViewModel
+@{
+    var placeholder = ViewData["SearchPlaceholder"] as string ?? "Търсене...";
+    var filterLabel = ViewData["FilterLabel"] as string ?? "Филтър";
+    var refLabel = ViewData["RefLabel"] as string;
+    var q = Model.Query;
+}
+
+@if (Model.CanQuery)
+{
+    <form method="get" class="card card-body mb-3 toolbar" role="search">
+        <input type="hidden" name="SortBy" value="@q.SortBy" />
+        <input type="hidden" name="Desc" value="@q.Desc.ToString().ToLower()" />
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small mb-1" for="Search">Търсене (критерий 1)</label>
+                <input type="search" id="Search" name="Search" value="@q.Search" maxlength="100" class="form-control" placeholder="@placeholder" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1" for="Filter">@filterLabel (критерий 2)</label>
+                <select id="Filter" name="Filter" class="form-select" asp-items="Model.FilterOptions"></select>
+            </div>
+            @if (refLabel != null)
+            {
+                <div class="col-md-3">
+                    <label class="form-label small mb-1" for="RefId">@refLabel (критерий 3)</label>
+                    <select id="RefId" name="RefId" class="form-select" asp-items="Model.RefOptions"></select>
+                </div>
+            }
+            <div class="col-md-auto">
+                <label class="form-label small mb-1" for="PageSize">На страница</label>
+                <select id="PageSize" name="PageSize" class="form-select">
+                    @foreach (var size in ListQuery.AllowedPageSizes)
+                    {
+                        <option value="@size" selected="@(size == q.PageSize)">@size</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-auto d-flex gap-2">
+                <button type="submit" class="btn btn-honey">Търси</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Изчисти</a>
+            </div>
+        </div>
+    </form>
+}
+else
+{
+    <div class="alert alert-light border d-flex align-items-center gap-2 mb-3">
+        <span>🔒</span>
+        <span>
+            Разглеждате като <strong>гост</strong> – виждате само първите @q.PageSize записа.
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Влезте</a> или
+            <a asp-controller="Account" asp-action="Register">се регистрирайте</a>, за да търсите, сортирате и разглеждате всички страници.
+        </span>
+    </div>
+}

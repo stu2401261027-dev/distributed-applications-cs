@@ -1,0 +1,11 @@
+@model Inspection
+<dl class="row details mb-0">
+    <dt class="col-sm-3">Дата</dt><dd class="col-sm-9">@Model.InspectionDate.ToString("dd.MM.yyyy")</dd>
+    <dt class="col-sm-3">Кошер</dt><dd class="col-sm-9"><a asp-controller="Hives" asp-action="Details" asp-route-id="@Model.HiveId">@Model.Hive?.Code</a> @Model.Hive?.Apiary?.Name</dd>
+    <dt class="col-sm-3">Пчелар</dt><dd class="col-sm-9">@Model.Inspector</dd>
+    <dt class="col-sm-3">Сила на семейството</dt><dd class="col-sm-9">@Model.ColonyStrength / 10</dd>
+    <dt class="col-sm-3">Температура</dt><dd class="col-sm-9">@Model.TemperatureC.ToString("0.0") °C</dd>
+    <dt class="col-sm-3">Видяна майка</dt><dd class="col-sm-9">@Model.QueenSeen.YesNo()</dd>
+    <dt class="col-sm-3">Заболяване</dt><dd class="col-sm-9">@(string.IsNullOrEmpty(Model.DiseaseDetected) ? "няма" : Model.DiseaseDetected)</dd>
+    <dt class="col-sm-3">Бележки</dt><dd class="col-sm-9">@(Model.Notes ?? "—")</dd>
+</dl>

@@ -1,0 +1,13 @@
+@model Hive
+@{ ViewData["Title"] = "Нов кошер"; }
+<div class="page-header"><h1>Нов кошер</h1></div>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <partial name="_Form" model="Model" />
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-honey">Създай</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+        </div>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

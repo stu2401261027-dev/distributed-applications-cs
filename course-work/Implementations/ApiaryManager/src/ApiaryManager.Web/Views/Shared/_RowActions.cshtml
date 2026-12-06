@@ -1,0 +1,9 @@
+@model (int Id, bool CanEdit)
+<div class="btn-group btn-group-sm" role="group">
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Детайли</a>
+    @if (Model.CanEdit)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редакция</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Изтрий</a>
+    }
+</div>

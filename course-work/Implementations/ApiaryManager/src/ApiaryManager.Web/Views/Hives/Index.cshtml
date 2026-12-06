@@ -1,0 +1,55 @@
+@model ListViewModel<Hive>
+@{
+    ViewData["Title"] = "Кошери";
+    ViewData["SearchPlaceholder"] = "Код или порода на майката";
+    ViewData["FilterLabel"] = "Тип кошер";
+    ViewData["RefLabel"] = "Пчелин";
+}
+
+<div class="page-header">
+    <h1>Кошери</h1>
+    @if (Model.CanEdit) { <a asp-action="Create" class="btn btn-honey">+ Нов кошер</a> }
+</div>
+
+<partial name="_ListToolbar" model="Model" />
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th></th>
+                <th>@Html.SortHeader(Model, "Код", "code")</th>
+                <th>@Html.SortHeader(Model, "Пчелин", "apiary")</th>
+                <th>@Html.SortHeader(Model, "Тип", "type")</th>
+                <th>@Html.SortHeader(Model, "Порода на майката", "breed")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Год. майка", "queenYear")</th>
+                <th class="text-end">@Html.SortHeader(Model, "Рамки", "frames")</th>
+                <th>@Html.SortHeader(Model, "Поставен", "installed")</th>
+                <th>@Html.SortHeader(Model, "Активен", "active")</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var h in Model.Items)
+            {
+                <tr class="@(h.IsActive ? "" : "text-muted")">
+                    <td>
+                        @if (h.PhotoPath != null) { <img src="@h.PhotoPath" alt="" class="hive-thumb" /> }
+                        else { <span class="fs-4">🐝</span> }
+                    </td>
+                    <td class="fw-semibold">@h.Code</td>
+                    <td>@h.Apiary?.Name</td>
+                    <td>@h.HiveType.DisplayName()</td>
+                    <td>@(h.QueenBreed ?? "—")</td>
+                    <td class="text-end">@h.QueenYear</td>
+                    <td class="text-end">@h.FramesCount</td>
+                    <td>@h.InstalledOn.ToString("dd.MM.yyyy")</td>
+                    <td>@h.IsActive.YesNo()</td>
+                    <td class="text-end"><partial name="_RowActions" model="(h.Id, Model.CanEdit)" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pager" model="Model" />
