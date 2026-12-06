@@ -88,11 +88,10 @@ erDiagram
 ```bash
 git clone <адрес-на-вашия-fork>
 cd <fork>/course-work/implementations/ApiaryManager
-dotnet run --project src/ApiaryManager.Web --launch-profile http
+dotnet run --project src/ApiaryManager.Web
 ```
 
 След това отворете **http://localhost:5043** в браузъра.
-(С `--launch-profile https` приложението слуша и на https://localhost:7139.)
 
 Visual Studio / Rider: отворете `ApiaryManager.sln` и стартирайте проекта `ApiaryManager.Web`.
 
